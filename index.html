@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Families App marketing dashboard v2.9 (20 Nov 2026): tabs now Dashboard, Accounts, Instagram CMS, Home CMS, Campaigns, Formats, Media. Library became Media, with a Files panel on top (any file, kept in the bucket marketing/<city>/media/<folder>/) and the three Claude panels below; #library still opens it. Concepts has no tab button any more, #concepts still opens it. v2.8 (13 Nov 2026): Accounts tab rebuilt as the partner CRM (category, area, how hot, partner group, what we did, what they did, content status, app pages, top tags, next step; category overview cards, click a coloured cell to change it, bulk change, sort on every column, drag a column header to reorder columns, loads past 1000 rows, import with the new columns; needs marketing-schema-v7.sql). Nothing outside the Accounts tab changed. v2.7 (25 Oct 2026): restored after the 22 Sep overwrite, Growth at a glance row (followers, downloads iOS/Android, reach to download, paid members, partners live), funnel focus line, 12 week downloads chart with table view, Monday reminder, target progress bars, Accounts pipeline summary, search and sort, sticky tabs, Clean and Calm palette, tab row shared with Campaigns and Home CMS pages (29 Oct); fixes: settings and Add account form always visible, phone overflow on Dashboard and Library. v2.6 (16 Sep 2026): Library tab (knowledge, app screens, design kit), Make a visual (Claude writes the artboard, rendered here to PNG). v2.5 (14 Sep 2026): settings dropdowns prefilled, retry link. v2.4 (11 Sep 2026): coloured panels, plan moved to Concepts, chat on the dashboard, drafts shelf, account lists and export. v2.3: model settings panel. v2.2 (10 Sep 2026): paid layer (quiz funnel, ad spend), kick-off plan campaigns and panel, ad concepts AD1 to AD5. v1 = funnel, advice, weeks, CSV, formats table, plan. v2 adds tabs: Concepts (grid + chat), Accounts, Formats, Campaigns, plus newsletter ideas and 12 week trends. -->
+<!-- Families App marketing dashboard v3.0 (1 Dec 2026): new panel "Paid ads, Meta" on the Dashboard tab. It shows the last snapshot Claude read from Ads Manager, saved as JSON in marketing_settings under the key ads_<city>. Before that: v2.9 (20 Nov 2026): tabs now Dashboard, Accounts, Instagram CMS, Home CMS, Campaigns, Formats, Media. Library became Media, with a Files panel on top (any file, kept in the bucket marketing/<city>/media/<folder>/) and the three Claude panels below; #library still opens it. Concepts has no tab button any more, #concepts still opens it. v2.8 (13 Nov 2026): Accounts tab rebuilt as the partner CRM (category, area, how hot, partner group, what we did, what they did, content status, app pages, top tags, next step; category overview cards, click a coloured cell to change it, bulk change, sort on every column, drag a column header to reorder columns, loads past 1000 rows, import with the new columns; needs marketing-schema-v7.sql). Nothing outside the Accounts tab changed. v2.7 (25 Oct 2026): restored after the 22 Sep overwrite, Growth at a glance row (followers, downloads iOS/Android, reach to download, paid members, partners live), funnel focus line, 12 week downloads chart with table view, Monday reminder, target progress bars, Accounts pipeline summary, search and sort, sticky tabs, Clean and Calm palette, tab row shared with Campaigns and Home CMS pages (29 Oct); fixes: settings and Add account form always visible, phone overflow on Dashboard and Library. v2.6 (16 Sep 2026): Library tab (knowledge, app screens, design kit), Make a visual (Claude writes the artboard, rendered here to PNG). v2.5 (14 Sep 2026): settings dropdowns prefilled, retry link. v2.4 (11 Sep 2026): coloured panels, plan moved to Concepts, chat on the dashboard, drafts shelf, account lists and export. v2.3: model settings panel. v2.2 (10 Sep 2026): paid layer (quiz funnel, ad spend), kick-off plan campaigns and panel, ad concepts AD1 to AD5. v1 = funnel, advice, weeks, CSV, formats table, plan. v2 adds tabs: Concepts (grid + chat), Accounts, Formats, Campaigns, plus newsletter ideas and 12 week trends. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -304,6 +304,29 @@
   .prog i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#B597C1,#E8B0C8);}
   .prog.done i{background:#3a9a6e;}
   .p-growth{border-color:#c9b6d6;background:rgba(181,151,193,.07);} .p-growth h2{color:#6d5185;}
+  /* v3.0 paid ads panel */
+  .p-ads{border-color:#e9c9a6;background:rgba(240,190,120,.10);} .p-ads h2{color:#9a6a2e;}
+  .adk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:12px;}
+  .adk .kpi .big{font-size:24px;}
+  .adnotes{background:#fff;border:1px solid #e9e2ef;border-left:5px solid #e6b06a;border-radius:18px;padding:12px 16px;margin:0 0 12px;}
+  .adnotes h3,.adcard h3{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8a7f97;margin-bottom:6px;}
+  .adnotes li{font-size:14px;line-height:1.5;margin:5px 0 5px 18px;}
+  .adtable td,.adtable th{padding:9px 10px;font-size:13px;white-space:nowrap;} .adtable td:first-child,.adtable th:first-child{white-space:normal;min-width:170px;}
+  .adtable .num{text-align:right;font-variant-numeric:tabular-nums;}
+  .adtable tr.grp td{background:#fbf9fc;font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#8a7f97;}
+  .adtable tr.tot td{font-weight:800;background:#fbf9fc;}
+  .adtable .lg{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:#eeeaf2;color:#6f6680;margin-left:6px;}
+  .hold{display:inline-flex;align-items:flex-end;gap:2px;height:24px;width:64px;vertical-align:middle;margin-right:8px;border-bottom:1px solid #e0d8ea;}
+  .hold i{flex:1;background:#8e5fa8;border-radius:3px 3px 0 0;min-height:1px;display:block;}
+  .adgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+  .adcard{background:#fff;border:1px solid #e9e2ef;border-radius:18px;padding:14px 16px;min-width:0;}
+  .adcard h4{font-size:13px;font-weight:800;margin:10px 0 4px;} .adcard h4:first-of-type{margin-top:0;} .adcard h4 small{font-weight:600;color:#8a7f97;}
+  .plrow{display:grid;grid-template-columns:minmax(0,190px) 1fr 52px;gap:8px;align-items:center;font-size:13px;margin:4px 0;}
+  .plrow .bar{height:8px;background:#f1ecf5;border-radius:4px;overflow:hidden;} .plrow .bar i{display:block;height:100%;background:#8e5fa8;border-radius:4px;}
+  .plrow .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;}
+  .adcard table{border-radius:12px;} .adcard td,.adcard th{padding:7px 10px;font-size:13px;} .adcard .tscroll{border-radius:12px;} .adcard .tscroll table{min-width:470px;} .adcard .num{text-align:right;font-variant-numeric:tabular-nums;}
+  .adstep{display:flex;gap:10px;align-items:baseline;margin:6px 0;font-size:13px;color:#6f6680;} .adstep b{font-size:22px;font-weight:800;color:#2f2a38;min-width:52px;} .adstep span b{font-size:13px;min-width:0;}
+  @media (max-width:980px){ .adk{grid-template-columns:repeat(3,minmax(0,1fr));} .adgrid{grid-template-columns:1fr;} }
   .dlchart{background:#fff;border:1px solid #e9e2ef;border-radius:18px;padding:14px 16px 10px;position:relative;}
   .dlchart svg{display:block;width:100%;height:220px;overflow:visible;}
   .dlchart .grid line{stroke:#efe9f3;stroke-width:1;} .dlchart .axis text{font-size:11px;fill:#8a7f97;font-family:inherit;}
@@ -395,6 +418,11 @@
   <div class="panel p-growth">
     <h2>Downloads, last 12 weeks <small>installs per week, both stores. Hover a bar for the numbers</small></h2>
     <div class="dlchart" id="dlchart"></div>
+  </div>
+
+  <div class="panel p-ads">
+    <h2>Paid ads, Meta <small id="ads-when"></small></h2>
+    <div id="ads-body"><p class="msg">Loading...</p></div>
   </div>
 
   <div class="panel p-funnel">
@@ -710,7 +738,7 @@ async function loadAll() {
   const pStart = iso(addMonths(month, -1));
   const wkFrom = iso(addDays(week, -7)), wkTo = iso(addDays(week, 14));
   const trFrom = iso(addDays(mondayOf(addMonths(month, 1)), -12 * 7));
-  const [w, pw, p, pp, t, pl, a, tr, nl, acs] = await Promise.all([
+  const [w, pw, p, pp, t, pl, a, tr, nl, acs, ads] = await Promise.all([
     sb.from('marketing_weeks').select('*').eq('city', city).gte('week', mStart).lt('week', mEnd).order('week'),
     sb.from('marketing_weeks').select('*').eq('city', city).gte('week', pStart).lt('week', mStart).order('week'),
     sb.from('marketing_posts').select('*').eq('city', city).gte('posted_at', mStart).lt('posted_at', mEnd),
@@ -721,10 +749,11 @@ async function loadAll() {
     sb.from('marketing_weeks').select('week,followers,reach_7d,link_clicks,installs_ios,installs_android,free_accounts,paid_members').eq('city', city).gte('week', iso(addDays(new Date(trFrom + 'T00:00:00Z'), -28))).lt('week', mEnd).order('week'),
     sb.from('marketing_newsletter_ideas').select('ideas,created_at,model').eq('city', city).order('created_at', { ascending: false }).limit(1).maybeSingle(),
     sb.from('marketing_accounts').select('status,followers,type').eq('city', city),
+    sb.from('marketing_settings').select('value,updated_at').eq('key', 'ads_' + city).maybeSingle(),
   ]);
   // trendAll keeps 4 extra weeks before the 12 week window, so "change over 4 weeks" works on the first bar too
   const trendAll = tr.data || [];
-  cache = { weeks: w.data || [], prevWeeks: pw.data || [], posts: p.data || [], prevPosts: pp.data || [], targets: t.data, plan: pl.data || [], advice: a.data, trend: trendAll.filter(r => r.week >= trFrom), trendAll, trFrom, news: nl.data, acSummary: acs.error ? null : (acs.data || []) };
+  cache = { weeks: w.data || [], prevWeeks: pw.data || [], posts: p.data || [], prevPosts: pp.data || [], targets: t.data, plan: pl.data || [], advice: a.data, trend: trendAll.filter(r => r.week >= trFrom), trendAll, trFrom, news: nl.data, acSummary: acs.error ? null : (acs.data || []), ads: ads.error ? null : ads.data };
   const firstErr = [w, pw, p, pp, t, pl, a].find(r => r.error);
   if (firstErr) $('w-msg').textContent = 'Load error: ' + firstErr.error.message + ' (did you run the SQL?)';
   if (nl.error) $('nl-msg').textContent = 'Run marketing-schema-v2.sql for this block.';
@@ -734,7 +763,7 @@ async function loadAll() {
 function renderAll() {
   $('m-label').textContent = MONTHS[month.getUTCMonth()] + ' ' + month.getUTCFullYear();
   $('drop-codes').textContent = code(1) + ' to ' + code(8);
-  renderReminder(); renderGlance(); renderDownloads();
+  renderReminder(); renderGlance(); renderDownloads(); renderAds();
   renderFunnel(); renderQuizFunnel(); renderAdvice(); renderWeekForm(); renderFormats(); renderPlan(); renderNews();
 }
 
@@ -812,6 +841,60 @@ function renderInsight() {
     ? `Focus this month: <b>${worst.label}</b> is ${worst.now.toFixed(1)}%, down from ${worst.then.toFixed(1)}% last month. That is the step to work on first.`
     : `Every funnel step is level or better than last month. Smallest gain: <b>${worst.label}</b>, ${worst.then.toFixed(1)}% to ${worst.now.toFixed(1)}%.`;
   el.classList.remove('hidden');
+}
+/* ======================= v3.0: paid ads (Meta) =======================
+   One snapshot per city, saved by Claude (Cowork) as JSON in marketing_settings, key ads_<city>.
+   Shape: { updated, from, to, source, totals:{reach}, ads:[{campaign,goal,ad,lang,spend,impr,reach,clicks,clicks_all,lpv,plays,v3,thru,p25,p50,p75,p100}],
+            days:[{d,spend,impr,fridge,anna,promo,partial}], placements:[{campaign,unit,rows:[[name,n]]}], after:[{label,value,note}], organic:{...}, notes:[...] } */
+const C_AD = '#8e5fa8';
+const eur = n => n == null ? '–' : '€' + Number(n).toFixed(2);
+const pctOf = (a, b, d) => b ? (a / b * 100).toFixed(d == null ? 1 : d) + '%' : '–';
+const nfmt = n => n == null ? '–' : Number(n).toLocaleString('en-GB');
+const shareOf = (a, b) => { if (!b) return '–'; const v = a / b * 100; return v > 0 && v < 0.5 ? '<1%' : v.toFixed(0) + '%'; };
+const dayLabel = s => { const x = new Date(s + 'T00:00:00Z'); return x.getUTCDate() + ' ' + MONTHS[x.getUTCMonth()].slice(0, 3); };
+function renderAds() {
+  const box = $('ads-body'), when = $('ads-when');
+  if (!box) return;
+  let s = null; try { s = cache.ads && cache.ads.value ? JSON.parse(cache.ads.value) : null; } catch (e) { s = null; }
+  if (!s || !(s.ads || []).length) { when.textContent = ''; box.innerHTML = `<p class="msg">No ad numbers saved for ${esc(CITIES[city])} yet. Ask Claude in Cowork to read Ads Manager, then they show here.</p>`; return; }
+  const ads = s.ads, sum = k => ads.reduce((t, a) => t + (a[k] || 0), 0);
+  const T = { spend: sum('spend'), impr: sum('impr'), clicks: sum('clicks'), lpv: sum('lpv') };
+  when.textContent = `${dayLabel(s.from)} to ${dayLabel(s.to)} · read ${fmtWhen(s.updated)} · ${s.source || ''}`;
+  const tile = (lbl, big, sub) => `<div class="kpi" style="--k:#e6b06a"><div class="lbl">${lbl}</div><div class="big">${big}</div><div class="sub">${sub}</div></div>`;
+  const kpis = `<div class="adk">${[
+    tile('Spend', eur(T.spend), `${ads.length} ads` + (s.totals && s.totals.reach ? `, ${nfmt(s.totals.reach)} people reached` : '')),
+    tile('Link clicks', nfmt(T.clicks), 'taps on the button or link'),
+    tile('Cost per click', eur(T.clicks ? T.spend / T.clicks : null), 'spend / link clicks'),
+    tile('Click rate', pctOf(T.clicks, T.impr, 2), 'link clicks / views (CTR)'),
+    tile('Per 1,000 views', eur(T.impr ? T.spend / T.impr * 1000 : null), 'what Meta charges (CPM)'),
+    tile('Landing page views', nfmt(T.lpv), 'clicks that loaded the page'),
+  ].join('')}</div>`;
+  const notes = (s.notes || []).length ? `<div class="adnotes"><h3>What the numbers say</h3><ul>${s.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '';
+  // per ad table, grouped by campaign
+  const hold = a => {
+    if (!a.plays) return '–';
+    const pts = [['25%', a.p25], ['50%', a.p50], ['75%', a.p75], ['100%', a.p100]];
+    const tip = pts.map(([l, v]) => `${l} of the video: ${pctOf(v || 0, a.plays, 0)} of plays`).join('\n');
+    return `<span title="${esc(tip)}"><span class="hold">${pts.map(([l, v]) => `<i style="height:${Math.max(2, Math.round((v || 0) / a.plays * 100))}%"></i>`).join('')}</span>${pctOf(a.p50 || 0, a.plays, 0)} to half</span>`;
+  };
+  const row = a => `<tr><td><b>${esc(a.ad)}</b><span class="lg">${esc(a.lang || '')}</span></td><td class="num">${eur(a.spend)}</td><td class="num">${nfmt(a.impr)}</td><td class="num">${eur(a.impr ? a.spend / a.impr * 1000 : null)}</td><td class="num"><b>${nfmt(a.clicks)}</b></td><td class="num">${pctOf(a.clicks, a.impr, 2)}</td><td class="num">${eur(a.clicks ? a.spend / a.clicks : null)}</td><td class="num">${a.lpv == null ? '–' : nfmt(a.lpv)}</td><td class="num">${pctOf(a.v3 || 0, a.impr, 0)}</td><td class="num">${a.thru == null ? '–' : nfmt(a.thru)}</td><td>${hold(a)}</td></tr>`;
+  const camps = []; ads.forEach(a => { if (!camps.includes(a.campaign)) camps.push(a.campaign); });
+  let body = '';
+  camps.forEach(c => { const list = ads.filter(a => a.campaign === c); body += `<tr class="grp"><td colspan="11">${esc(c)} · goal: ${esc(list[0].goal || '')} · ${eur(list.reduce((t, a) => t + a.spend, 0))}</td></tr>` + list.map(row).join(''); });
+  body += `<tr class="tot"><td>All ads</td><td class="num">${eur(T.spend)}</td><td class="num">${nfmt(T.impr)}</td><td class="num">${eur(T.impr ? T.spend / T.impr * 1000 : null)}</td><td class="num">${nfmt(T.clicks)}</td><td class="num">${pctOf(T.clicks, T.impr, 2)}</td><td class="num">${eur(T.clicks ? T.spend / T.clicks : null)}</td><td class="num">${nfmt(T.lpv)}</td><td></td><td></td><td></td></tr>`;
+  const table = `<div class="tscroll"><table class="adtable"><tr><th>Ad</th><th class="num">Spend</th><th class="num">Views</th><th class="num">Per 1,000</th><th class="num">Link clicks</th><th class="num">Click rate</th><th class="num">Per click</th><th class="num">Page views</th><th class="num" title="3 second video plays / views">Hook, 3s</th><th class="num" title="ThruPlays: watched 15 seconds or to the end">Watched 15s</th><th title="Share of video plays that reached 25, 50, 75 and 100% of the video">How far they watch</th></tr>${body}</table></div>`;
+  // placements
+  const pl = (s.placements || []).map(p => { const tot = p.rows.reduce((t, r) => t + r[1], 0) || 1; return `<h4>${esc(p.campaign)} <small>${esc(p.unit || '')}</small></h4>` + p.rows.map(r => `<div class="plrow" title="${esc(r[0])}: ${r[1]} ${esc(p.unit || '')}, ${pctOf(r[1], tot, 0)}"><span>${esc(r[0])}</span><span class="bar"><i style="width:${Math.max(1, r[1] / tot * 100)}%"></i></span><span class="v">${shareOf(r[1], tot)}</span></div>`).join(''); }).join('');
+  // days
+  const days = (s.days || []).length ? `<div class="tscroll"><table><tr><th>Day</th><th class="num">Spend</th><th class="num">Views</th><th class="num">Fridge clicks</th><th class="num">Anna page views</th><th class="num">Promo 15s views</th></tr>${s.days.map(d => `<tr><td>${dayLabel(d.d)}${d.partial ? ' <span class="muted">so far</span>' : ''}</td><td class="num">${eur(d.spend)}</td><td class="num">${nfmt(d.impr)}</td><td class="num">${nfmt(d.fridge)}</td><td class="num">${nfmt(d.anna)}</td><td class="num">${nfmt(d.promo)}</td></tr>`).join('')}</table></div>` : '';
+  const after = (s.after || []).map(x => `<div class="adstep"><b>${esc(x.value)}</b><span><b>${esc(x.label)}</b> · ${esc(x.note || '')}</span></div>`).join('');
+  const o = s.organic;
+  const organic = o ? `<p class="msg" style="margin-bottom:8px">${o.followers} followers · ${o.posts} posts · ${esc(o.views30d)} views in 30 days · ${esc(o.when || '')}</p>` + (() => { const mx = Math.max(...o.top.map(r => r[1])) || 1; return o.top.map(r => `<div class="plrow" title="${esc(r[0])}: ${r[1]} views"><span>${esc(r[0])}</span><span class="bar"><i style="width:${Math.max(1, r[1] / mx * 100)}%"></i></span><span class="v">${nfmt(r[1])}</span></div>`).join(''); })() : '';
+  box.innerHTML = kpis + notes + table + `<div class="adgrid">
+    <div class="adcard"><h3>Where the ads were shown</h3>${pl || '<p class="msg">No placement numbers.</p>'}</div>
+    <div class="adcard"><h3>Per day</h3>${days}<h3 style="margin-top:16px">After the click</h3>${after}</div>
+    ${o ? `<div class="adcard" style="grid-column:1 / -1"><h3>Instagram, free views per post</h3>${organic}</div>` : ''}
+  </div>`;
 }
 let dlTable = false;
 function renderDownloads() {
