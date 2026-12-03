@@ -1,5 +1,7 @@
 <!doctype html>
-<!-- Instagram CMS v1 (20 Nov 2026): plan and preview the Instagram grid per city in a clickable phone. Posts, sliders, reels and stories,
+<!-- Instagram CMS v2 (3 Dec 2026): three columns (bigger phone, narrower editor, grid board on the right with + to enlarge and drag to reorder).
+     Amsterdam seed is now the grid as posted on 2 Dec plus the planned posts for 3 to 17 Dec (instagram/plan-amsterdam-2026-12/).
+     Instagram CMS v1 (20 Nov 2026): plan and preview the Instagram grid per city in a clickable phone. Posts, sliders, reels and stories,
      uploads to the Supabase bucket 'marketing' (<city>/instagram/...), the plan itself saved as JSON in marketing_settings (key ig_grid_<city>).
      Amsterdam starts from the launch grid v8 in instagram/launch-amsterdam/. Design and preparation only: nothing posts to Instagram. -->
 <html lang="en">
@@ -14,7 +16,7 @@
   :root{--bg:#F8F6FA;--ink:#2f2a38;--mute:#8a7f97;--soft:#a79dbb;--line:#e9e2ef;--lilac:#B597C1;--pink:#E8B0C8;--plum:#4C3A62;--green:#2f6b45;--red:#9a3b2e;
         --ig:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
   body{background:var(--bg);color:var(--ink);font-family:'Karla',-apple-system,sans-serif;padding:20px 20px 60px;}
-  .wrap{max-width:1400px;margin:0 auto;}
+  .wrap{max-width:1880px;margin:0 auto;}
   .hidden{display:none!important;}
   button{font-family:inherit;}
   :focus-visible{outline:2px solid var(--lilac);outline-offset:2px;border-radius:6px;}
@@ -44,7 +46,8 @@
   .tabs a:hover{color:var(--ink);}
   .tabs a.on{color:var(--ink);border-bottom-color:var(--lilac);}
 
-  .layout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:start;}
+  .layout{display:grid;grid-template-columns:auto minmax(340px,410px) minmax(0,1fr);gap:26px;align-items:start;}
+  .side .addrow{grid-template-columns:repeat(2,1fr);}
 
   /* ---------- phone (same shape as the launch grid) ---------- */
   .pv{position:sticky;top:12px;}
@@ -201,7 +204,45 @@
   details.card[open] summary::after{content:"hide";}
   .banner{background:#fbf3e2;color:#7a5a14;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600;margin-bottom:12px;}
 
-  @media(max-width:1000px){.layout{grid-template-columns:1fr;}.pv{position:static;display:flex;justify-content:center;}}
+  /* ---------- grid board (right) ---------- */
+  .board{min-width:0;position:sticky;top:12px;}
+  .board .bhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .board .bhead h2{font-size:22px;font-weight:800;}
+  .board .bhead small{font-size:13px;font-weight:600;color:var(--soft);}
+  .board .bhead label{margin-left:auto;font-size:13px;font-weight:700;color:var(--mute);display:flex;gap:6px;align-items:center;cursor:pointer;}
+  .bscroll{max-height:calc(100vh - 80px);overflow-y:auto;padding-right:4px;}
+  .bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .btile{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#e9e2ef;cursor:grab;border:2px solid transparent;}
+  .btile img,.btile video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;}
+  .btile.sel{border-color:var(--lilac);}
+  .btile.posted{opacity:.62;}
+  .btile.dragging{opacity:.3;}
+  .btile.over{box-shadow:0 0 0 3px var(--lilac);}
+  .btile .plus{position:absolute;right:7px;top:7px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--plum);font:800 21px/32px Karla,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0;}
+  .btile .plus:hover{background:#fff;transform:scale(1.06);}
+  .btile .kd{position:absolute;right:84px;top:11px;width:17px;height:17px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));}
+  .btile .bm{position:absolute;left:0;right:0;bottom:0;padding:26px 8px 7px;background:linear-gradient(transparent,rgba(32,24,44,.82));color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:6px;pointer-events:none;}
+  .btile .bm b{font:800 12px/1.15 Karla,sans-serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+  .btile .bm .chip{flex:none;}
+  .btile .no{position:absolute;right:46px;top:11px;font:800 11px/1 Karla,sans-serif;background:rgba(32,24,44,.7);color:#fff;border-radius:6px;padding:4px 6px;}
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(24,18,32,.82);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .lb[hidden]{display:none;}
+  .lbin{display:grid;grid-template-columns:auto minmax(260px,380px);gap:22px;max-width:1200px;width:100%;max-height:calc(100vh - 48px);align-items:start;}
+  .lbmedia{position:relative;height:calc(100vh - 48px);max-height:900px;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#000;}
+  .lbmedia.r916{aspect-ratio:9/16;}
+  .lbtrack{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}.lbtrack::-webkit-scrollbar{display:none;}
+  .lbtrack img,.lbtrack video{flex:none;width:100%;height:100%;object-fit:contain;background:#000;scroll-snap-align:center;}
+  .lbinfo{background:#fff;border-radius:16px;padding:18px;max-height:calc(100vh - 48px);overflow-y:auto;}
+  .lbinfo h3{font-size:19px;font-weight:800;line-height:1.25;margin:8px 0 10px;}
+  .lbinfo .lbl{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--mute);margin:12px 0 4px;}
+  .lbinfo p.tx{font-size:14px;line-height:1.5;white-space:pre-line;}
+  .lbbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  .lbnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;color:var(--plum);}
+  .lbnav svg{width:20px;height:20px;}.lbnav.l{left:10px;}.lbnav.r{right:10px;}.lbnav[hidden]{display:none;}
+  .lbcnt{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;border-radius:12px;padding:3px 9px;}
+  @media(max-width:1350px){.layout{grid-template-columns:auto minmax(0,1fr);}.board{grid-column:1/-1;position:static;}.bscroll{max-height:none;}.bgrid{grid-template-columns:repeat(3,minmax(0,220px));}}
+  @media(max-width:1000px){.layout{grid-template-columns:1fr;}.pv{position:static;display:flex;justify-content:center;}.bgrid{grid-template-columns:repeat(3,minmax(0,1fr));}.lbin{grid-template-columns:1fr;}.lbmedia{height:60vh;margin:0 auto;}}
   @media(max-width:560px){body{padding:16px 16px 60px;}.tabs{margin:0 -16px 14px;padding:0 16px;}.addrow{grid-template-columns:1fr 1fr;}}
   @media (prefers-reduced-motion:reduce){.sheet{transition:none;}}
 </style>
@@ -293,14 +334,23 @@
       </details>
       <p class="muted" style="margin-top:4px">For design and preparation. Nothing here posts to Instagram. Files go to your Supabase bucket (up to 50 MB each), the plan saves by itself.</p>
     </div>
+
+    <!-- ================= GRID BOARD ================= -->
+    <div class="board" id="board">
+      <div class="bhead"><h2>Grid board</h2><small>newest first, like Instagram. Drag a post to move it, + to see it big</small>
+        <label><input type="checkbox" id="tgHidePosted"> Hide posted</label></div>
+      <div class="bscroll"><div class="bgrid" id="bgrid"></div></div>
+    </div>
   </div>
 </div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Post enlarged"></div>
 
 <script>
 'use strict';
 const SUPABASE_URL  = 'https://qczutthumgpgxwepatte.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFjenV0dGh1bWdwZ3h3ZXBhdHRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjkwNzg5NzAsImV4cCI6MjA4NDY1NDk3MH0.vleNYVReRJnMruKBTXEb9gwdKVdhbiuLJTZoDiuUM0g';
-const SEED = { amsterdam: 'instagram/launch-amsterdam/posts.json' };
+const SEED = { amsterdam: 'instagram/plan-amsterdam-2026-12/posts.json' };
 const CITIES = { ibiza: 'Ibiza', amsterdam: 'Amsterdam', valencia: 'Valencia' };
 const KIND = { post: 'Post', carousel: 'Slider', reel: 'Reel', story: 'Story' };
 const STATUS = { idea: 'Idea', ready: 'Ready', scheduled: 'Scheduled', posted: 'Posted' };
@@ -378,7 +428,7 @@ async function loadState() {
     setSave('ok', 'Saved ' + fmtTime(data.updated_at));
   } else if (SEED[city]) {
     try { S = await fetch(SEED[city], { cache: 'no-store' }).then(r => r.json()); fromSeed = true; } catch (e) { S = blank(); }
-    $('banner').textContent = 'This is the launch grid of 20 November. Your first change saves it as your own plan.';
+    $('banner').textContent = 'This is your grid as posted on 2 December, plus the planned posts for 3 to 17 December (faded tiles are already posted). Your first change saves it as your own plan.';
     $('banner').classList.remove('hidden');
     setSave('', 'Not saved yet');
   } else { S = blank(); setSave('', 'Empty plan'); }
@@ -474,7 +524,7 @@ function dropZone(el, fn) {
 }
 
 /* ---------------- render ---------------- */
-function render() { renderPhone(); renderList(); renderEditor(); }
+function render() { renderPhone(); renderList(); renderEditor(); renderBoard(); }
 function gridPosts() { return S.posts.filter(p => p.kind !== 'story'); }
 function stories() { return S.posts.filter(p => p.kind === 'story' && p.media.length); }
 function thumbOf(p) {
@@ -587,7 +637,7 @@ function wireEditor(p) {
     const ev = el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'date' ? 'change' : 'input';
     el.addEventListener(ev, () => {
       p[f] = el.type === 'checkbox' ? el.checked : el.value;
-      renderPhone(); renderList();
+      renderPhone(); renderList(); renderBoard();
       if (f === 'caption_en') { const lab = el.parentElement.querySelector('label span'); if (lab) { lab.textContent = el.value.length + ' / 2200'; lab.classList.toggle('over', el.value.length > 2200); } }
       if (openId === p.id && (f === 'caption_en' || f === 'caption_nl')) openPost(p.id, true);
       touch();
@@ -720,14 +770,79 @@ function openStories(startId) {
   };
   show();
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+document.addEventListener('keydown', e => {
+  if (!$('lb').hidden) { if (e.key === 'Escape') closeLB(); else if (e.key === 'ArrowLeft') lbStep(-1); else if (e.key === 'ArrowRight') lbStep(1); return; }
+  if (e.key === 'Escape') closeAll();
+});
+
+/* ---------------- grid board: rows of 3, + to enlarge, drag to reorder ---------------- */
+function boardIds() { return gridPosts().slice().reverse().map(p => p.id); }
+function renderBoard() {
+  const bg = $('bgrid'); if (!bg || !S) return;
+  const gp = gridPosts(); const num = new Map(gp.map((p, i) => [p.id, i + 1]));
+  const hide = $('tgHidePosted').checked;
+  const ids = boardIds().filter(id => !(hide && P(id).status === 'posted'));
+  bg.innerHTML = ids.length ? ids.map(id => {
+    const p = P(id), t = thumbOf(p);
+    return `<div class="btile${p.status === 'posted' ? ' posted' : ''}${id === sel ? ' sel' : ''}" draggable="true" data-b="${id}" title="${esc(p.title)}">${t ? mediaHtml(t) : ''}` +
+      (p.kind === 'carousel' ? `<span class="kd">${I.stack}</span>` : p.kind === 'reel' ? `<span class="kd">${I.reel}</span>` : '') +
+      `<span class="no">${num.get(id)}</span><button type="button" class="plus" data-lb="${id}" aria-label="See ${esc(p.title)} big">+</button>` +
+      `<span class="bm"><b>${esc(p.date ? fmtDay(p.date) : (p.status === 'posted' ? 'Posted' : 'No date'))}</b><span class="chip s-${p.status}">${STATUS[p.status]}</span></span></div>`;
+  }).join('') : '<p class="muted">Nothing to show.</p>';
+}
+$('tgHidePosted').onchange = renderBoard;
+let bDrag = null;
+$('bgrid').addEventListener('click', e => {
+  const pl = e.target.closest('[data-lb]'); if (pl) { e.stopPropagation(); openLB(pl.dataset.lb); return; }
+  const t = e.target.closest('[data-b]'); if (t) select(t.dataset.b, true);
+});
+$('bgrid').addEventListener('dragstart', e => { const t = e.target.closest('[data-b]'); if (!t) return; bDrag = t.dataset.b; t.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', bDrag); });
+$('bgrid').addEventListener('dragend', () => { bDrag = null; $('bgrid').querySelectorAll('.dragging,.over').forEach(x => x.classList.remove('dragging', 'over')); });
+$('bgrid').addEventListener('dragover', e => { if (!bDrag) return; const t = e.target.closest('[data-b]'); if (!t) return; e.preventDefault(); $('bgrid').querySelectorAll('.over').forEach(x => x.classList.remove('over')); if (t.dataset.b !== bDrag) t.classList.add('over'); });
+$('bgrid').addEventListener('drop', e => {
+  if (!bDrag) return; const t = e.target.closest('[data-b]'); if (!t || t.dataset.b === bDrag) return; e.preventDefault();
+  const full = boardIds(); const from = full.indexOf(bDrag), origTo = full.indexOf(t.dataset.b);
+  full.splice(from, 1); let to = full.indexOf(t.dataset.b); if (from < origTo) to += 1; full.splice(to, 0, bDrag);
+  const oldestFirst = full.reverse().map(id => P(id)); let k = 0;
+  S.posts = S.posts.map(p => p.kind === 'story' ? p : oldestFirst[k++]);
+  bDrag = null; render(); touch();
+});
+
+let lbId = null;
+function openLB(id) {
+  const p = P(id); if (!p) return; lbId = id;
+  const lb = $('lb'); const sl = p.media.length ? p.media : (p.cover ? [{ url: p.cover, type: 'image' }] : []);
+  const tall = p.kind === 'reel' || p.kind === 'story';
+  const gp = gridPosts(); const n = gp.indexOf(p) + 1;
+  lb.innerHTML = `<div class="lbin"><div class="lbmedia${tall ? ' r916' : ''}"><div class="lbtrack" id="lbtrack">${sl.map(m => m.type === 'video' ? `<video src="${esc(m.url)}"${p.cover ? ` poster="${esc(p.cover)}"` : ''} controls playsinline></video>` : `<img src="${esc(m.url)}" alt="">`).join('')}</div>` +
+    (sl.length > 1 ? `<span class="lbcnt" id="lbcnt">1/${sl.length}</span><button type="button" class="lbnav l" id="lbl" aria-label="Previous slide" hidden>${I.l}</button><button type="button" class="lbnav r" id="lbr" aria-label="Next slide">${I.r}</button>` : '') + '</div>' +
+    `<div class="lbinfo"><span class="chips" style="justify-content:flex-start"><span class="chip k-${p.kind}">${KIND[p.kind]}</span><span class="chip s-${p.status}">${STATUS[p.status]}</span>${p.kind !== 'story' ? `<span class="chip s-idea">Post ${n}</span>` : ''}</span>` +
+    `<h3>${esc(p.title || 'Untitled')}</h3><p class="muted">${p.date ? esc(new Date(p.date + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) : (p.status === 'posted' ? 'Already posted' : 'No date yet')}</p>` +
+    (p.caption_en ? `<p class="lbl">Caption EN</p><p class="tx">${esc(p.caption_en)}</p>` : '') +
+    (p.caption_nl ? `<p class="lbl">First comment NL</p><p class="tx">${esc(p.caption_nl)}</p>` : '') +
+    (p.note ? `<p class="lbl">Note</p><p class="tx">${esc(p.note)}</p>` : '') +
+    `<div class="lbbar"><button type="button" class="btn ghost small" id="lbPrev">Newer post</button><button type="button" class="btn ghost small" id="lbNext">Older post</button><span style="flex:1"></span><button type="button" class="btn small" id="lbEdit">Edit</button><button type="button" class="btn ghost small" id="lbClose">Close</button></div></div></div>`;
+  lb.hidden = false;
+  const tr = $('lbtrack');
+  if (sl.length > 1) {
+    const at = () => Math.round(tr.scrollLeft / tr.clientWidth);
+    const sync = () => { const i = at(); $('lbcnt').textContent = (i + 1) + '/' + sl.length; $('lbl').hidden = i === 0; $('lbr').hidden = i === sl.length - 1; };
+    tr.addEventListener('scroll', sync);
+    $('lbl').onclick = () => tr.scrollTo({ left: (at() - 1) * tr.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+    $('lbr').onclick = () => tr.scrollTo({ left: (at() + 1) * tr.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  $('lbClose').onclick = closeLB; $('lbPrev').onclick = () => lbStep(-1); $('lbNext').onclick = () => lbStep(1);
+  $('lbEdit').onclick = () => { closeLB(); select(id, true); $('editor').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
+  lb.onclick = e => { if (e.target === lb) closeLB(); };
+}
+function lbStep(d) { const ids = boardIds(); const i = ids.indexOf(lbId); const j = i + d; if (j >= 0 && j < ids.length) openLB(ids[j]); }
+function closeLB() { const lb = $('lb'); lb.querySelectorAll('video').forEach(v => v.pause()); lb.hidden = true; lb.innerHTML = ''; lbId = null; }
 
 /* ---------------- phone size: as big as the first screen allows ---------------- */
 function fitPhone() {
   const W = 390, H = 812, box = $('phonebox');
   const narrow = window.innerWidth <= 1000;
-  const top = box.getBoundingClientRect().top + window.scrollY;
-  const k = narrow ? Math.min(1, (window.innerWidth - 40) / W) : Math.max(0.55, Math.min(1.45, (window.innerHeight - top - 18) / H, (window.innerWidth * 0.42) / W));
+  const k = narrow ? Math.min(1, (window.innerWidth - 40) / W) : Math.max(0.6, Math.min(1.6, (window.innerHeight - 26) / H, (window.innerWidth * (window.innerWidth <= 1350 ? 0.45 : 0.3)) / W));
   $('phone').style.transform = `scale(${k})`;
   box.style.width = (W * k) + 'px'; box.style.height = (H * k) + 'px';
 }

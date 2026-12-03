@@ -1,0 +1,573 @@
+{
+ "version": 1,
+ "profile": {
+  "handle": "amsterdamfamilies",
+  "name": "Amsterdam Families",
+  "bio": "Everything for family life in Amsterdam, in one app.\nHandpicked by parents. No ads, nobody paid to be on a list.",
+  "link": "amsterdamfamilies.com",
+  "avatar": "instagram/logo-ams-white.png",
+  "avatar_bg": "#4C3A62"
+ },
+ "posts": [
+  {
+   "kind": "reel",
+   "title": "Promo reel EN: Rain again, anyone got a fun plan? (cover shows the NL version)",
+   "media": [
+    {
+     "url": "instagram/launch-amsterdam/01_reel_promo-story_NL.mp4",
+     "type": "video"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-01-rain-again.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Posted in English; this planner has the Dutch file.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "UGC Esra, Food Spots (NL)",
+   "media": [
+    {
+     "url": "instagram/launch-amsterdam/02_reel_ugc_food-spots_NL.mp4",
+     "type": "video"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-02-esra.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Already on the grid.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "After-school activities",
+   "media": [
+    {
+     "url": "instagram/launch-amsterdam/03_slide01_cover_after-school.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/launch-amsterdam/03_slide02.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/launch-amsterdam/03_slide03.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/launch-amsterdam/03_slide04.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/launch-amsterdam/03_slide05.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/launch-amsterdam/03_slide06.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-03-after-school.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Already on the grid.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "Eight kids' plans under super cosy roofs",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/posted-04-cosy-roofs.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-04-cosy-roofs.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Slides of the posted version are not in this planner.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "City Shaker chat reel (NL)",
+   "media": [
+    {
+     "url": "instagram/launch-amsterdam/05_reel_app_city-shaker_NL.mp4",
+     "type": "video"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-05-city-shaker-chat.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Already on the grid.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "UGC Lorraine, Event Agenda: Met jou? (NL)",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/posted-06-lorraine-met-jou.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-06-lorraine-met-jou.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Already on the grid.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "UGC Lisa, Playdates part 2 (EN)",
+   "media": [
+    {
+     "url": "instagram/launch-amsterdam/07_reel_ugc_playdates_EN.mp4",
+     "type": "video"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-07-lisa-part2.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Already on the grid.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "Seven 'I'm bored' answers",
+   "media": [
+    {
+     "url": "instagram/launch-amsterdam/08_slide01_cover_im-bored.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/launch-amsterdam/08_slide02.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/launch-amsterdam/08_slide03.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/launch-amsterdam/08_slide04.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/launch-amsterdam/08_slide05.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/launch-amsterdam/08_slide06.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/launch-amsterdam/08_slide07.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/launch-amsterdam/08_slide08.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-08-im-bored.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Already on the grid.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "Promo: Tientallen losse apps (NL)",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/posted-09-tientallen-apps.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-09-tientallen-apps.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Already on the grid.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "UGC Anna, City Shaker: Schud je mobiel (NL)",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/posted-10-anna.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-10-anna.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Already on the grid.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "Skating weather (29 Nov)",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/posted-11-skating.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-11-skating.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Already on the grid.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "Ask the Fridge: That face again at dinner?",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/posted-12-fridge.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-12-fridge.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Already on the grid.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "Dailies: Kids come without a manual",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/posted-13-dailies.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/posted-13-dailies.jpg",
+   "caption_en": "",
+   "caption_nl": "",
+   "note": "Already on the grid.",
+   "status": "posted",
+   "date": "",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "Eight free kids' plans in Amsterdam",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-01-slide-01.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-01-slide-02.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-01-slide-03.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-01-slide-04.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-01-slide-05.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-01-slide-06.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-01-slide-07.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-01-slide-08.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-01-slide-09.jpg",
+     "type": "image"
+    },
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-01-slide-10.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-01-cover.jpg",
+   "caption_en": "Eight plans in Amsterdam that cost nothing and still work in December. Mud and rafts in Westerpark, pink flamingos over lunch, a houseboat full of cats and a free jumbo jet show at Schiphol. Save this one for the next grey Sunday. Opening times and many more free plans are in our Top 100, in the app.\n\n#amsterdamwithkids #freethingstodoamsterdam #gratisuitjes #amsterdammetkinderen #amsterdamfamilies",
+   "caption_nl": "Acht uitjes in Amsterdam die niks kosten en ook in december werken. Modder en vlotten in het Westerpark, flamingo's kijken bij de lunch, een woonboot vol katten en gratis vliegtuigen kijken op Schiphol. Bewaar hem voor de volgende grijze zondag. Openingstijden en nog veel meer gratis plannen staan in onze Top 100, in de app.",
+   "note": "Slides (all done, see `post-01-slides/`): cover · Het Woeste Westen · The NEMO rooftop · Flamingos from the Artisplein · The Mouse Mansion · De Poezenboot · OBA Oosterdok · Parakeets in the Vondelpark · Schiphol Panorama Terrace · end slide.",
+   "status": "ready",
+   "date": "2026-12-03",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "UGC Sofia, Babysitter (EN)",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-02-video.mp4",
+     "type": "video"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-02-cover.jpg",
+   "caption_en": "Her daughter picked the sitter. On cookie skills. Find sitters by what they're good at in the app.\n\n#amsterdammoms #babysitteramsterdam #oppas #datenight #amsterdamfamilies",
+   "caption_nl": "Haar dochter koos de oppas. Op koekjes bakken. Kies een oppas op wat ze goed kan, in de app.",
+   "note": "Video: `Sofia_Babysitter.mp4` (UGC videos, ready to post). Cover: `cover-02.jpg`.",
+   "status": "ready",
+   "date": "2026-12-04",
+   "pinned": false
+  },
+  {
+   "kind": "post",
+   "title": "Amsterdamse ouder-bingo",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-03-cover.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-03-cover.jpg",
+   "caption_en": "Amsterdam parent bingo. How many have you ticked off this week? Tag the parent who gets a full card.\n\n#amsterdamseouders #ouderhumor #mamaleven #amsterdammetkinderen #amsterdamfamilies",
+   "caption_nl": "Amsterdamse ouder-bingo. Hoeveel heb jij er deze week al? Tag de ouder met een volle kaart.",
+   "note": "Draft: only the cover is made so far. One image. Three squares are already \"stamped\" in pink to show how it works.",
+   "status": "idea",
+   "date": "2026-12-05",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "Five tricks for dark winter mornings (Dailies)",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-04-cover.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-04-cover.jpg",
+   "caption_en": "It's dark at seven, someone can't find their gym bag and the coats are still on the floor. Five small tricks from our Dailies that make winter mornings lighter. A new one every morning in the app.\n\n#ouderschap #parentingtips #winterochtend #amsterdamfamilies #amsterdamseouders",
+   "caption_nl": "Om zeven uur nog donker, iemand mist zijn gymtas en de jassen liggen nog op de grond. Vijf kleine trucs uit onze Dailies voor lichtere winterochtenden. Elke ochtend een nieuwe in de app.",
+   "note": "Draft: only the cover is made so far. Slides: cover · Up ten minutes early, just for you · A Monday without choices · Two minutes of jumping first, then coats on · Goodbye at the classroom door: short and sweet · On a cold morning, everyone's a dragon · end slide \"A new one every morning in the app\". Each slide: title plus two lines from the Daily.",
+   "status": "idea",
+   "date": "2026-12-06",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "Quiz teaser: Er zijn zes soorten Amsterdamse gezinnen",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-05-cover.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-05-cover.jpg",
+   "caption_en": "There are six kinds of Amsterdam families. Tomorrow you'll find out which one you are.\n\n#amsterdamfamilies #familietype #amsterdammetkinderen #hoeamsterdamsisjouwfamilie #amsterdamseouders",
+   "caption_nl": "Er zijn zes soorten Amsterdamse gezinnen. Morgen weet je welke jullie zijn.",
+   "note": "Draft: only the cover is made so far. Cover: the six types. Text: \"Er zijn zes soorten Amsterdamse gezinnen...\" / \"Hoe Amsterdams is dat van jullie? Morgen weet je het.\"",
+   "status": "idea",
+   "date": "2026-12-07",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "Quiz launch: Hoe Amsterdams is jouw familie?",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-06-cover.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-06-cover.jpg",
+   "caption_en": "How Amsterdam is your family? Forty seconds, six possible types, and one of them is painfully accurate. Comment TEST and we'll send you the link.\n\n#hoeamsterdamsisjouwfamilie #amsterdamfamilies #amsterdammetkinderen #familietype #amsterdamseouders",
+   "caption_nl": "Hoe Amsterdams is jouw familie? Doe de quiz en kom achter jouw Amsterdamse familietype. Veertig seconden, zes types, en eentje klopt pijnlijk goed. Reageer TEST en je krijgt de link.",
+   "note": "Draft: only the cover is made so far. The \"87% Amsterdams\" badge on the cover only stays if the quiz gets a score (see the quiz section). Without it, drop the badge.",
+   "status": "idea",
+   "date": "2026-12-08",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "Alle gratis kinderboerderijen van Amsterdam",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-07-cover.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-07-cover.jpg",
+   "caption_en": "Nearly every district in Amsterdam has its own free petting farm, and together they make the cheapest collecting game in the city. How many has your little one ticked off? The map with opening days is in the app.\n\n#kinderboerderij #kinderboerderijamsterdam #gratisuitje #woensdagmiddag #amsterdamfamilies",
+   "caption_nl": "Bijna elk stadsdeel heeft een eigen gratis kinderboerderij, en samen zijn ze de goedkoopste verzameltocht van de stad. Hoeveel hebben jullie er al? De kaart met openingsdagen staat in de app.",
+   "note": "Draft: only the cover is made so far. Slides: cover with the count per district · Centrum and West · Nieuw-West · Zuid and Oost · Noord and Zuidoost (De Bijlmerweide, the biggest) · just outside the city (Ridammerhoeve, Elsenhove, Diemen) · end slide \"De kaart met openingsdagen staat in de app\". Names from our Top 100 plan 13. Most open around 10.00, many closed on Monday.",
+   "status": "idea",
+   "date": "2026-12-09",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "UGC Lorraine, Birthdays: bankpas (NL)",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-08-video.mp4",
+     "type": "video"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-08-cover.jpg",
+   "caption_en": "Her son plans the party. She's just the bank card. Party venues and ideas in the app.\n\n#kinderfeestje #kinderfeestjeamsterdam #tienermoeder #moederleven #amsterdamfamilies",
+   "caption_nl": "Haar zoon regelt het feestje. Zij is alleen de bankpas. Feestlocaties en ideeën staan in de app.",
+   "note": "Video: `Lorraine_Birthday_bankpas_NL_slower-with-room-sound.mp4`. Cover: `cover-08.jpg`.",
+   "status": "ready",
+   "date": "2026-12-10",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "Amsterdam Light Festival with kids",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-09-cover.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-09-cover.jpg",
+   "caption_en": "The canals are full of light art until 17 January, and it's free on foot. Go at half past four, when it's lit and still before dinner, and let the kids hunt the artworks. More winter plans in the app.\n\n#amsterdamlightfestival #amsterdamwithkids #lightfestival #wintermetkinderen #amsterdamfamilies",
+   "caption_nl": "Tot 17 januari staan de grachten vol lichtkunst, en te voet is het gratis. Ga om half vijf, als alles brandt en het nog vóór het eten is, en laat de kinderen de kunstwerken zoeken. Meer winterplannen in de app.",
+   "note": "Draft: only the cover is made so far. Runs 26 November to 17 January, artworks lit daily from 16.30 to 23.00 (31 December until 21.00). Free on foot; the Kids Walk app is €7.99. Slides: cover · go at half past four · a thermos and warm hats · let them hunt the artworks · the Kids Walk app · end slide. Needs a photo: the Light Festival image in our app is the wrong one (it shows Battersea Power Station in London). Replace it in the app and use a real festival photo for this carousel.",
+   "status": "idea",
+   "date": "2026-12-11",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "Family type reel: Zandbak-Sommeliers",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-10-cover.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-10-cover.jpg",
+   "caption_en": "The sandpit for them, a glass of wine for you. Sound familiar? Send it to the parent who needs to see it.\n\n#zandbaksommeliers #familietype #ouderhumor #amsterdamseouders #amsterdamfamilies",
+   "caption_nl": "De zandbak voor hen, wijntjes voor jullie. Herkenbaar? Stuur hem door naar die ene ouder.",
+   "note": "Draft: only the cover is made so far. Cover from the first calendar.",
+   "status": "idea",
+   "date": "2026-12-12",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "Musea waar kinderen gratis naar binnen mogen",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-11-cover.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-11-cover.jpg",
+   "caption_en": "Rainy Sunday, empty wallet? In these five Amsterdam museums the kids go in free, and some even hand out a treasure hunt. More museum plans in the app.\n\n#museummetkinderen #gratismuseum #amsterdammetkinderen #regenachtigezondag #amsterdamfamilies",
+   "caption_nl": "Regenachtige zondag, lege portemonnee? Bij deze vijf Amsterdamse musea mogen de kinderen gratis naar binnen, en een paar geven er zelfs een speurtocht bij. Meer museumplannen in de app.",
+   "note": "Draft: only the cover is made so far. Rijksmuseum (t/m 17 jaar, with the family treasure hunt) · Koninklijk Paleis (t/m 17 jaar; check its December open days first, it closes for royal events) · Foam (t/m 12 jaar) · Micropia (t/m 12 jaar) · Van Gogh Museum (t/m 17 jaar, free kids' treasure hunt). Facts from our Top 100.",
+   "status": "idea",
+   "date": "2026-12-13",
+   "pinned": false
+  },
+  {
+   "kind": "reel",
+   "title": "UGC Lisa, Playdates part 1 (EN)",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-12-video.mp4",
+     "type": "video"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-12-cover.jpg",
+   "caption_en": "Part one: how it started. A playdate today, two families already in, and one shy mum with a plan. Playdates are free in the app.\n\n#amsterdamplaydates #expatmomsamsterdam #speelafspraak #amsterdammoms #amsterdamfamilies",
+   "caption_nl": "Deel één: hoe het begon. Een speelafspraak vandaag, twee gezinnen doen al mee, en één verlegen moeder met een plan. Playdates zijn gratis in de app.",
+   "note": "Video: `Lisa_Playdates_part1_bakfiets.mp4`. Part 2 is already on the grid, so this one is the prequel. The first approved Mom-Manager takes this slot instead.",
+   "status": "ready",
+   "date": "2026-12-14",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "Eight Dutch words every Amsterdam parent needs",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-13-cover.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-13-cover.jpg",
+   "caption_en": "Eight Dutch words you'll need as a parent in Amsterdam, from uitwaaien to kringverjaardag. Which one did you learn the hard way? Tag the expat parent who needs this.\n\n#dutchwords #expatsinamsterdam #learndutch #amsterdamexpats #amsterdamfamilies",
+   "caption_nl": "Acht Nederlandse woorden die je als ouder in Amsterdam echt nodig hebt, van uitwaaien tot kringverjaardag. Welke leerde jij op de harde manier?",
+   "note": "Draft: only the cover is made so far. Dictionary pages, one word per slide: uitwaaien · gezellig · voorpret · niksen · kringverjaardag · hagelslag · bakfiets · lekker. Each with a one-line parent definition, for example voorpret: the fun of looking forward to the weekend, which is half the weekend.",
+   "status": "idea",
+   "date": "2026-12-15",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "Avondeten zonder strijd: vijf trucs (Dailies)",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-14-cover.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-14-cover.jpg",
+   "caption_en": "Half past four and the kitchen is under siege? Five tricks from our Dailies for a calmer dinner, from vegetables before dinner to pancakes as a proper meal. A new tip every morning in the app.\n\n#avondeten #kieskeurigeeter #ouderschap #watetenwevandaag #amsterdamfamilies",
+   "caption_nl": "Half vijf en de keuken wordt belegerd? Vijf trucs uit onze Dailies voor een rustiger avondeten, van groente vóór het eten tot pannenkoeken als avondmaal. Elke ochtend een nieuwe tip in de app.",
+   "note": "Draft: only the cover is made so far. Slides: cover · Jij kiest wat er op tafel komt, zij kiezen hoeveel · Het beste moment voor groente is half vijf · Pannenkoeken zijn gewoon avondeten · Vanavond eten we gewoon ontbijt · Gourmetten: eindelijk zit de kok ook aan tafel · end slide.",
+   "status": "idea",
+   "date": "2026-12-16",
+   "pinned": false
+  },
+  {
+   "kind": "carousel",
+   "title": "Two weeks off. Sixteen plans. (Christmas holiday)",
+   "media": [
+    {
+     "url": "instagram/plan-amsterdam-2026-12/new-15-cover.jpg",
+     "type": "image"
+    }
+   ],
+   "cover": "instagram/plan-amsterdam-2026-12/new-15-cover.jpg",
+   "caption_en": "The Christmas holiday starts on Saturday. Sixteen days, sixteen plans, from skating at Jaap Eden to a rollerdisco and an oliebollen day. Save it, and find the rest of the Top 100 in the app.\n\n#kerstvakantie #kerstvakantieamsterdam #wintermetkinderen #amsterdamwithkids #amsterdamfamilies",
+   "caption_nl": "Zaterdag begint de kerstvakantie. Zestien dagen, zestien plannen, van schaatsen op Jaap Eden tot rollerdisco en een oliebollendag. Bewaar hem, de rest van de Top 100 staat in de app.",
+   "note": "Draft: only the cover is made so far. One plan per day, 19 December to 3 January, all from the Top 100. Before posting, check the holiday hours for 24, 25, 26 and 31 December and 1 January; NEMO is open on Monday 21 and 28 December.",
+   "status": "idea",
+   "date": "2026-12-17",
+   "pinned": false
+  }
+ ]
+}
