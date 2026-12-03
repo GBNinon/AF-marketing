@@ -2023,6 +2023,7 @@ function visibleAccounts() {
   const idx = (f, v) => { const i = Object.keys(AC_OPT[f]).indexOf(v); return i < 0 ? 99 : i; };
   const top = (f, v) => arr(v).length ? Math.max(...arr(v).map(x => Object.keys(AC_OPT[f]).indexOf(x))) + arr(v).length / 10 : -1;
   const key = {
+    has_description: a => a.has_description === true ? 2 : a.has_description === false ? 1 : 0, has_blog_source: a => a.has_blog_source === true ? 2 : a.has_blog_source === false ? 1 : 0,
     name: nm, category: a => idx('category', a.category), area: a => idx('area', a.area), heat: a => ({ hot: 3, warm: 2, cool: 1 })[heatOf(a)] || 0,
     followers: a => a.followers == null ? -1 : a.followers, status: a => ST.indexOf(a.status),
     outreach: a => top('outreach', a.outreach), response: a => top('response', a.response), content_status: a => ({ 'new content to process': 3, 'asked for content': 2, 'content processed': 1 })[a.content_status] || 0,
@@ -2032,7 +2033,7 @@ function visibleAccounts() {
   const cmp = (x, y) => x < y ? -1 : x > y ? 1 : 0;
   return rows.sort((a, b) => (cmp(key(a), key(b)) * acSortDir) || ((b.followers || 0) - (a.followers || 0)) || cmp(nm(a), nm(b)));
 }
-const AC_COLS = [['name', 'Account'], ['category', 'Category'], ['area', 'Area'], ['heat', 'How hot'], ['followers', 'Followers'], ['status', 'Pipeline'], ['outreach', 'We did'], ['response', 'They did'], ['content_status', 'Content'], ['app_pages', 'In the app on'], ['top_tags', 'Top tags'], ['next_step', 'Next step'], ['contact', 'Contact'], ['notes', 'Notes']];
+const AC_COLS = [['name', 'Account'], ['category', 'Category'], ['area', 'Area'], ['heat', 'How hot'], ['followers', 'Followers'], ['status', 'Pipeline'], ['outreach', 'We did'], ['response', 'They did'], ['content_status', 'Content'], ['app_pages', 'In the app on'], ['top_tags', 'Top tags'], ['has_description', 'Description'], ['has_blog_source', 'Blog source'], ['next_step', 'Next step'], ['contact', 'Contact'], ['notes', 'Notes']];
 /* column order: drag a header left or right, kept per browser. Account stays first. */
 let acOrder = []; try { acOrder = JSON.parse(localStorage.getItem('fm-accols') || '[]'); } catch (e) { acOrder = []; }
 const acCols = () => { const keys = AC_COLS.map(c => c[0]).filter(k => k !== 'name'), o = acOrder.filter(k => keys.includes(k)); return [AC_COLS[0], ...[...o, ...keys.filter(k => !o.includes(k))].map(k => AC_COLS.find(c => c[0] === k))]; };
@@ -2059,12 +2060,14 @@ function renderAccounts() {
       const one = (f, v, label) => `<td class="ed" data-f="${f}">${v ? pill(f, v, label) : '<span class="pill none">+</span>'}</td>`;
       const many = (f, v) => `<td class="ed" data-f="${f}">${arr(v).length ? '<div class="chipz">' + arr(v).map(x => pill(f, x)).join('') + '</div>' : '<span class="pill none">+</span>'}</td>`;
       const contact = [a.contact_name ? `<b>${esc(a.contact_name)}</b>` : '', a.email ? `<a href="mailto:${esc(a.email)}" class="linkish">${esc(a.email)}</a>` : '', a.phone ? esc(a.phone) : '', a.web ? `<a href="${esc(a.web)}" target="_blank" rel="noopener" class="linkish">web</a>` : ''].filter(Boolean).join('<br>');
+      const yn = v => `<td>${v === true ? '<span class="pill" style="--b:#EDF8F0;--t:#3F7A4E">yes</span>' : v === false ? '<span class="muted">no</span>' : '<span class="muted">–</span>'}</td>`;
       const cell = {
         name: `<td class="c-acc"><b title="${esc(a.name || hd)}">${esc(a.name || hd)}</b>${hd ? `<a href="https://instagram.com/${esc(hd)}" target="_blank" rel="noopener" class="linkish">@${esc(hd)}</a>` : `<span class="muted" style="font-size:12px">${esc(a.type || '')}, no Instagram</span>`}</td>`,
         category: one('category', a.category), area: one('area', a.area), heat: one('heat', h),
         followers: `<td>${a.followers != null ? '<b>' + acN(a.followers) + '</b>' : '<span class="muted">–</span>'}${d != null && d !== 0 ? `<span class="delta ${d > 0 ? 'up' : 'down'}" style="background:none;padding:0">${d > 0 ? '+' : ''}${d}</span>` : ''}</td>`,
         status: one('status', a.status), outreach: many('outreach', a.outreach), response: many('response', a.response), content_status: one('content_status', a.content_status), app_pages: many('app_pages', a.app_pages),
         top_tags: `<td class="c-tags">${arr(a.top_tags).length ? '<div class="chipz">' + arr(a.top_tags).map(x => `<span class="pill" style="--b:#F3EAF6;--t:#6F4E7C">${esc(x)}</span>`).join('') + '</div>' : ''}</td>`,
+        has_description: yn(a.has_description), has_blog_source: yn(a.has_blog_source),
         next_step: `<td class="txt"><div>${esc(a.next_step || '')}</div>${a.last_contact ? `<span class="muted" style="font-size:11.5px">last contact ${fmtDate(a.last_contact)}</span>` : ''}</td>`,
         contact: `<td style="font-size:12.5px;line-height:1.45;white-space:nowrap">${contact || '<span class="muted">–</span>'}</td>`,
         notes: `<td class="txt"><div title="${esc(a.notes || '')}">${esc(a.notes || '')}</div></td>`,
