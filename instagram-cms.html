@@ -309,6 +309,7 @@
         <div class="toggles">
           <label><input type="checkbox" id="tgOrder"> Posting order on the tiles</label>
           <label><input type="checkbox" id="tgPlan"> Status on the tiles</label>
+          <label><input type="checkbox" id="tgPhoneAll"> Concepts in the phone too</label>
         </div>
         <input type="file" id="fileAdd" multiple hidden accept="image/*,video/*">
         <input type="file" id="fileMore" multiple hidden accept="image/*,video/*">
@@ -337,8 +338,8 @@
 
     <!-- ================= GRID BOARD ================= -->
     <div class="board" id="board">
-      <div class="bhead"><h2>Grid board</h2><small>newest first, like Instagram. Drag a post to move it, + to see it big</small>
-        <label><input type="checkbox" id="tgHidePosted"> Hide posted</label></div>
+      <div class="bhead"><h2>Grid board</h2><small>concepts waiting to be posted, newest first. Drag to move, + to see it big. Set a post to Posted and it moves into the phone</small>
+        <label><input type="checkbox" id="tgHidePosted" checked> Hide posted</label></div>
       <div class="bscroll"><div class="bgrid" id="bgrid"></div></div>
     </div>
   </div>
@@ -429,7 +430,7 @@ async function loadState() {
     setSave('ok', 'Saved ' + fmtTime(data.updated_at));
   } else if (SEED[city]) {
     try { S = await fetch(SEED[city], { cache: 'no-store' }).then(r => r.json()); fromSeed = true; } catch (e) { S = blank(); }
-    $('banner').textContent = 'This is your grid as posted on 7 December, plus the concepts still waiting to be posted (faded tiles are already posted). Your first change saves it as your own plan.';
+    $('banner').textContent = 'The phone shows your grid as it is live on 7 December. The concepts waiting to be posted are on the grid board. Your first change saves it as your own plan.';
     $('banner').classList.remove('hidden');
     setSave('', 'Not saved yet');
   } else { S = blank(); setSave('', 'Empty plan'); }
@@ -545,7 +546,8 @@ function renderPhone() {
   const a = $('pAva'); a.style.background = pr.avatar_bg || '#4C3A62'; a.innerHTML = avaHtml(pr);
   a.classList.toggle('ring', stories().length > 0);
   $('pBio').innerHTML = `<b>${esc(pr.name)}</b>${esc(pr.bio)}${pr.link ? `<br><a>${esc(pr.link)}</a>` : ''}`;
-  const gp = gridPosts(); $('pPosts').textContent = gp.length;
+  /* v2.2: the phone shows what is live on Instagram; concepts live on the grid board */
+  const gp = gridPosts().filter(p => $('tgPhoneAll').checked || p.status === 'posted'); $('pPosts').textContent = gp.length;
   document.querySelectorAll('#ptabs button').forEach(b => b.classList.toggle('on', b.dataset.pt === ptab));
   const g = $('grid'); g.classList.toggle('reels', ptab === 'reels');
   g.classList.toggle('order', $('tgOrder').checked); g.classList.toggle('plan', $('tgPlan').checked);
@@ -553,7 +555,7 @@ function renderPhone() {
   const num = new Map(gp.map((p, i) => [p.id, i + 1]));
   const pins = gp.filter(p => p.pinned).reverse().slice(0, 3);
   const items = ptab === 'reels' ? gp.filter(p => p.kind === 'reel').reverse() : pins.concat(gp.slice().reverse().filter(p => !pins.includes(p)));
-  if (!items.length) { g.innerHTML = `<p class="empty">${ptab === 'reels' ? 'No reels in the plan yet.' : 'No posts yet. Add one on the right.'}</p>`; return; }
+  if (!items.length) { g.innerHTML = `<p class="empty">${ptab === 'reels' ? 'No reels posted yet.' : 'Nothing posted yet. Your concepts are on the grid board.'}</p>`; return; }
   g.innerHTML = items.map(p => {
     const t = thumbOf(p);
     const inner = t ? mediaHtml(ptab === 'reels' && p.media[0] && !p.cover ? p.media[0] : t) : '';
@@ -680,7 +682,7 @@ $('fileAva').onchange = async e => { const f = e.target.files[0]; if (!f) return
 
 /* ---------------- phone interactions ---------------- */
 $('ptabs').querySelectorAll('button').forEach(b => b.onclick = () => { ptab = b.dataset.pt; renderPhone(); });
-$('tgOrder').onchange = renderPhone; $('tgPlan').onchange = renderPhone;
+$('tgOrder').onchange = renderPhone; $('tgPlan').onchange = renderPhone; $('tgPhoneAll').onchange = renderPhone;
 $('pAva').onclick = () => { if (stories().length) openStories(); };
 $('grid').addEventListener('click', e => { const t = e.target.closest('[data-open]'); if (t) select(t.dataset.open, true); });
 const view = $('view');
