@@ -376,7 +376,8 @@ const I = {
 };
 
 let session = null;
-let city = localStorage.getItem('fm-city') || 'amsterdam'; if (!CITIES[city]) city = 'amsterdam';
+/* v2.1 (7 Dec 2026): own city memory, so switching city on the dashboard no longer opens an empty Ibiza plan here */
+let city = localStorage.getItem('igcms-city') || 'amsterdam'; if (!CITIES[city]) city = 'amsterdam';
 let S = null;            // { version, profile, posts[] } posts in posting order
 let sel = null;          // selected post id
 let ptab = 'grid';
@@ -410,7 +411,7 @@ function renderCities() {
   $('cities').innerHTML = Object.keys(CITIES).map(c => `<button type="button" data-c="${c}" class="${c === city ? 'on' : ''}">${CITIES[c]}</button>`).join('');
   $('cities').querySelectorAll('button').forEach(b => b.onclick = async () => {
     if (b.dataset.c === city) return;
-    await flushSave(); city = b.dataset.c; localStorage.setItem('fm-city', city); sel = null; closeAll(); renderCities(); await loadState();
+    await flushSave(); city = b.dataset.c; localStorage.setItem('igcms-city', city); sel = null; closeAll(); renderCities(); await loadState();
   });
 }
 
@@ -428,7 +429,7 @@ async function loadState() {
     setSave('ok', 'Saved ' + fmtTime(data.updated_at));
   } else if (SEED[city]) {
     try { S = await fetch(SEED[city], { cache: 'no-store' }).then(r => r.json()); fromSeed = true; } catch (e) { S = blank(); }
-    $('banner').textContent = 'This is your grid as posted on 2 December, plus the planned posts for 3 to 17 December (faded tiles are already posted). Your first change saves it as your own plan.';
+    $('banner').textContent = 'This is your grid as posted on 7 December, plus the concepts still waiting to be posted (faded tiles are already posted). Your first change saves it as your own plan.';
     $('banner').classList.remove('hidden');
     setSave('', 'Not saved yet');
   } else { S = blank(); setSave('', 'Empty plan'); }
