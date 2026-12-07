@@ -431,15 +431,39 @@
    "title": "Five tricks for dark winter mornings (Dailies)",
    "media": [
     {
-     "url": "instagram/plan-amsterdam-2026-12/new-04-cover.jpg",
-     "type": "image"
+     "type": "image",
+     "url": "instagram/plan-amsterdam-2026-12/new-04-cover.jpg"
+    },
+    {
+     "type": "image",
+     "url": "instagram/plan-amsterdam-2026-12/new-04-01_slide.jpg"
+    },
+    {
+     "type": "image",
+     "url": "instagram/plan-amsterdam-2026-12/new-04-02_slide.jpg"
+    },
+    {
+     "type": "image",
+     "url": "instagram/plan-amsterdam-2026-12/new-04-03_slide.jpg"
+    },
+    {
+     "type": "image",
+     "url": "instagram/plan-amsterdam-2026-12/new-04-04_slide.jpg"
+    },
+    {
+     "type": "image",
+     "url": "instagram/plan-amsterdam-2026-12/new-04-05_slide.jpg"
+    },
+    {
+     "type": "image",
+     "url": "instagram/plan-amsterdam-2026-12/new-04-06_end.jpg"
     }
    ],
    "cover": "instagram/plan-amsterdam-2026-12/new-04-cover.jpg",
    "caption_en": "It's dark at seven, someone can't find their gym bag and the coats are still on the floor. Five small tricks from our Dailies that make winter mornings lighter. A new one every morning in the app.\n\n#ouderschap #parentingtips #winterochtend #amsterdamfamilies #amsterdamseouders",
    "caption_nl": "Om zeven uur nog donker, iemand mist zijn gymtas en de jassen liggen nog op de grond. Vijf kleine trucs uit onze Dailies voor lichtere winterochtenden. Elke ochtend een nieuwe in de app.",
-   "note": "Draft: only the cover is made so far. Slides: cover · Up ten minutes early, just for you · A Monday without choices · Two minutes of jumping first, then coats on · Goodbye at the classroom door: short and sweet · On a cold morning, everyone's a dragon · end slide \"A new one every morning in the app\". Each slide: title plus two lines from the Daily.",
-   "status": "idea",
+   "note": "All slides done (7 Dec): cover, 5 tricks with new photos (Seedream 5 Pro 1K), end slide. EN and NL sets plus photo option b per trick are on the Mac in Marketing/Social Media/Sliders/Dark winter mornings 2026-12-07.",
+   "status": "ready",
    "date": "2026-12-06",
    "pinned": false
   },
