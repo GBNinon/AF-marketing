@@ -244,6 +244,10 @@
   #accounts tr.grp td{background:var(--g,#eeeaf2);font-weight:800;font-size:13px;letter-spacing:.3px;cursor:pointer;padding:9px 12px;color:#2f2a38;border-bottom:none;}
   #accounts tr.grp td span{font-weight:700;color:#6f6680;margin-left:6px;} #accounts tr.grp td i{font-style:normal;display:inline-block;width:14px;}
   #accounts tr.more td{text-align:center;padding:12px;}
+  .acpager{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .acpager .btn{padding:6px 12px;font-size:13px;}
+  .acpager .btn[disabled]{opacity:.4;cursor:default;}
+  .acpager select{padding:6px 10px;font-size:13px;}
   #accounts th[draggable]{cursor:grab;} #accounts th.dragging{opacity:.4;} #accounts th.dropl{box-shadow:inset 3px 0 0 #2f2a38;} #accounts th.dropr{box-shadow:inset -3px 0 0 #2f2a38;}
   .pill{display:block;text-align:center;font-size:11.5px;font-weight:800;padding:6px 8px;border-radius:8px;white-space:nowrap;letter-spacing:.2px;background:var(--b,#eeeaf2);color:var(--t,#4a4356);}
   .pill.none{background:none;color:#c9c0d4;font-weight:700;} td.ed:hover .pill.none{color:#8a7f97;}
@@ -601,7 +605,7 @@
   <div class="catboard" id="ac-cats"></div>
   <div class="frow" id="ac-areas"></div>
   <div class="frow" id="ac-heats"></div>
-  <div class="actools"><input type="search" id="ac-search" placeholder="search name, handle, email, notes, next step" aria-label="search accounts"><span class="msg" id="ac-count"></span><button class="btn ghost" id="ac-clear" style="padding:7px 12px;font-size:13px">Clear filters</button><button class="btn ghost hidden" id="ac-colreset" style="padding:7px 12px;font-size:13px">Reset column order</button></div>
+  <div class="actools"><input type="search" id="ac-search" placeholder="search name, handle, email, notes, next step" aria-label="search accounts"><span class="msg" id="ac-count"></span><span class="acpager" id="ac-pager-top"></span><button class="btn ghost" id="ac-clear" style="padding:7px 12px;font-size:13px">Clear filters</button><button class="btn ghost hidden" id="ac-colreset" style="padding:7px 12px;font-size:13px">Reset column order</button></div>
   <div class="fsel" id="ac-fsel"></div>
   <div class="filters" id="ac-lists"></div>
   <div class="selbar"><span class="msg" id="ac-selcount"></span><span class="bulk"><select id="ac-bulkfield" aria-label="field to change"></select><select id="ac-bulkval" aria-label="new value"></select><button class="btn ghost" id="ac-bulkgo">Apply to selected</button></span><input type="text" id="ac-listname" placeholder="list name"><button class="btn ghost" id="ac-addlist">Add to list</button><button class="btn ghost" id="ac-removelist">Remove from list</button><button class="btn ghost" id="ac-export">Export CSV</button></div>
@@ -733,6 +737,17 @@ $('l-verify').onclick = async () => {
 $('logout').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 
 /* ======================= loading ======================= */
+// PostgREST returns 1000 rows at most per request, so read in pages until a short page comes back
+async function fetchAllRows(q) {
+  let data = [], from = 0;
+  for (;;) {
+    const r = await q().range(from, from + 999);
+    if (r.error) return { data: null, error: r.error };
+    data = data.concat(r.data || []);
+    if (!r.data || r.data.length < 1000) return { data, error: null };
+    from += 1000;
+  }
+}
 async function loadAll() {
   const mStart = iso(month), mEnd = iso(addMonths(month, 1));
   const pStart = iso(addMonths(month, -1));
@@ -748,7 +763,7 @@ async function loadAll() {
     sb.from('marketing_advice').select('advice,created_at,model').eq('city', city).order('created_at', { ascending: false }).limit(1).maybeSingle(),
     sb.from('marketing_weeks').select('week,followers,reach_7d,link_clicks,installs_ios,installs_android,free_accounts,paid_members').eq('city', city).gte('week', iso(addDays(new Date(trFrom + 'T00:00:00Z'), -28))).lt('week', mEnd).order('week'),
     sb.from('marketing_newsletter_ideas').select('ideas,created_at,model').eq('city', city).order('created_at', { ascending: false }).limit(1).maybeSingle(),
-    sb.from('marketing_accounts').select('status,followers,type').eq('city', city),
+    fetchAllRows(() => sb.from('marketing_accounts').select('status,followers,type').eq('city', city).order('id')),
     sb.from('marketing_settings').select('value,updated_at').eq('key', 'ads_' + city).maybeSingle(),
   ]);
   // trendAll keeps 4 extra weeks before the 12 week window, so "change over 4 weeks" works on the first bar too
@@ -1990,7 +2005,7 @@ const acN = n => n == null ? '–' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >
 const pillStyle = (f, v) => { const c = (AC_OPT[f] || {})[v]; return c ? `--b:${c[0]};--t:${c[1]}` : ''; };
 const pill = (f, v, label) => `<span class="pill" style="${pillStyle(f, v)}">${esc(label || v)}</span>`;
 
-let acF = {}, acQuery = '', acSortKey = 'followers', acSortDir = -1, acShown = 150, acClosed = {};
+let acF = {}, acQuery = '', acSortKey = 'followers', acSortDir = -1, acPage = 0, acPageSize = +(localStorage.getItem('fm-acpagesize') || 200), acClosed = {};
 const AC_F0 = { category: 'all', area: 'all', heat: 'all', status: 'all', listing: 'all', outreach: 'all', response: 'all', content_status: 'all', app_pages: 'all', top_tags: 'all', type: 'all' };
 try { acF = Object.assign({}, AC_F0, JSON.parse(localStorage.getItem('fm-acf') || '{}')); const s = JSON.parse(localStorage.getItem('fm-acsort2') || '{}'); if (s.k) { acSortKey = s.k; acSortDir = s.d; } acClosed = JSON.parse(localStorage.getItem('fm-acclosed') || '{}'); } catch (e) { acF = Object.assign({}, AC_F0); }
 const acSaveState = () => { localStorage.setItem('fm-acf', JSON.stringify(acF)); localStorage.setItem('fm-acsort2', JSON.stringify({ k: acSortKey, d: acSortDir })); localStorage.setItem('fm-acclosed', JSON.stringify(acClosed)); };
@@ -2043,19 +2058,25 @@ function renderAccounts() {
   const cols = acCols(); $('ac-colreset').classList.toggle('hidden', !acOrder.length);
   const allLists = [...new Set(accounts.flatMap(a => arr(a.lists)))].sort();
   $('ac-lists').innerHTML = allLists.length ? '<span class="msg">lists:</span>' + allLists.map(l => `<button data-l="${esc(l)}" class="${acList === l ? 'on' : ''}">${esc(l)} <span class="muted">${accounts.filter(a => arr(a.lists).includes(l)).length}</span></button>`).join('') : '';
-  $('ac-lists').querySelectorAll('button').forEach(b => b.onclick = () => { acList = acList === b.dataset.l ? '' : b.dataset.l; acShown = 150; renderAccounts(); });
+  $('ac-lists').querySelectorAll('button').forEach(b => b.onclick = () => { acList = acList === b.dataset.l ? '' : b.dataset.l; acPage = 0; renderAccounts(); });
   const rows = visibleAccounts();
   const chk = accounts.map(a => a.last_checked).filter(Boolean).sort().pop();
-  $('ac-count').textContent = `${rows.length} of ${accounts.length} shown` + (chk ? ', followers checked ' + fmtDate(chk) : '');
+  $('ac-count').textContent = `${rows.length.toLocaleString('en-GB')} of ${accounts.length.toLocaleString('en-GB')} match` + (chk ? ', followers checked ' + fmtDate(chk) : '');
   let html = `<tr><th class="nos"><input type="checkbox" id="ac-all" ${rows.length && rows.every(a => acSel.has(a.id)) ? 'checked' : ''} aria-label="select all shown"></th>` + cols.map(([k, l]) => `<th data-k="${k}" ${k === 'name' ? '' : 'draggable="true" title="Click to sort, drag to move this column"'} class="${k === 'name' ? 'c-acc ' : ''}${acSortKey === k ? 'sorted' : ''}">${l}${acSortKey === k ? `<i>${acSortDir > 0 ? '&#9650;' : '&#9660;'}</i>` : ''}</th>`).join('') + '</tr>';
   if (!rows.length) html += `<tr><td colspan="${AC_COLS.length + 1}" class="muted">${accounts.length ? 'Nothing matches these filters. Press Clear filters.' : 'No accounts here yet. Press Add account or Import CSV.'}</td></tr>`;
-  let shown = 0;
+  // pages run through the open groups in order; a group header shows when the group is closed or has rows on this page
+  const openRows = Object.keys(AC_OPT.listing).flatMap(g => acClosed[g] ? [] : rows.filter(a => listingOf(a) === g));
+  const pages = Math.max(1, Math.ceil(openRows.length / acPageSize));
+  if (acPage > pages - 1) acPage = pages - 1;
+  const pFrom = acPage * acPageSize, pTo = Math.min(openRows.length, pFrom + acPageSize);
+  const onPage = new Set(openRows.slice(pFrom, pTo).map(a => a.id));
   for (const g of Object.keys(AC_OPT.listing)) {
     const grp = rows.filter(a => listingOf(a) === g); if (!grp.length) continue;
+    if (!acClosed[g] && !grp.some(a => onPage.has(a.id))) continue;
     html += `<tr class="grp" data-g="${g}" style="--g:${AC_OPT.listing[g][0]}55"><td colspan="${AC_COLS.length + 1}"><i>${acClosed[g] ? '&#9656;' : '&#9662;'}</i>${LISTING_LABEL[g]} <span>${grp.length}, ${LISTING_SUB[g]}</span></td></tr>`;
     if (acClosed[g]) continue;
     for (const a of grp) {
-      if (shown >= acShown) break; shown++;
+      if (!onPage.has(a.id)) continue;
       const d = (a.followers != null && a.followers_prev != null) ? a.followers - a.followers_prev : null, h = heatOf(a), hd = String(a.handle || '').replace(/^@/, '');
       const one = (f, v, label) => `<td class="ed" data-f="${f}">${v ? pill(f, v, label) : '<span class="pill none">+</span>'}</td>`;
       const many = (f, v) => `<td class="ed" data-f="${f}">${arr(v).length ? '<div class="chipz">' + arr(v).map(x => pill(f, x)).join('') + '</div>' : '<span class="pill none">+</span>'}</td>`;
@@ -2075,8 +2096,9 @@ function renderAccounts() {
       html += `<tr class="clickable" data-id="${a.id}"><td><input type="checkbox" class="ac-chk" data-id="${a.id}" ${acSel.has(a.id) ? 'checked' : ''}></td>${cols.map(([k]) => cell[k]).join('')}</tr>`;
     }
   }
-  const openTotal = rows.filter(a => !acClosed[listingOf(a)]).length;
-  if (openTotal > shown) html += `<tr class="more"><td colspan="${AC_COLS.length + 1}"><button class="btn ghost" id="ac-more">Show ${Math.min(150, openTotal - shown)} more (${openTotal - shown} hidden)</button></td></tr>`;
+  const nf = x => x.toLocaleString('en-GB');
+  const pager = openRows.length ? `<button class="btn ghost" data-pg="prev" ${acPage ? '' : 'disabled'}>&#8249; Prev</button><span class="msg"><b>${nf(pFrom + 1)}-${nf(pTo)}</b> of ${nf(openRows.length)}${pages > 1 ? `, page ${acPage + 1} of ${pages}` : ''}</span><button class="btn ghost" data-pg="next" ${acPage < pages - 1 ? '' : 'disabled'}>Next &#8250;</button><select data-pg="size" aria-label="rows per page">${[100, 200, 500].map(v => `<option value="${v}" ${v === acPageSize ? 'selected' : ''}>${v} per page</option>`).join('')}</select>` : '';
+  if (openRows.length > acPageSize) html += `<tr class="more"><td colspan="${AC_COLS.length + 1}"><span class="acpager">${pager}</span></td></tr>`;
   const T = $('accounts'); T.innerHTML = html;
   T.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; if (acSortKey === k) acSortDir = -acSortDir; else { acSortKey = k; acSortDir = ['name', 'category', 'area', 'next_step', 'notes'].includes(k) ? 1 : -1; } acSaveState(); renderAccounts(); });
   T.querySelectorAll('th[draggable]').forEach(th => {
@@ -2099,7 +2121,12 @@ function renderAccounts() {
   });
   T.querySelectorAll('.ac-chk').forEach(c => c.onchange = () => { if (c.checked) acSel.add(c.dataset.id); else acSel.delete(c.dataset.id); updateSelBar(); });
   const all = $('ac-all'); if (all) all.onchange = () => { rows.forEach(a => all.checked ? acSel.add(a.id) : acSel.delete(a.id)); renderAccounts(); };
-  const more = $('ac-more'); if (more) more.onclick = () => { acShown += 150; renderAccounts(); };
+  $('ac-pager-top').innerHTML = pager;
+  document.querySelectorAll('#ac-pager-top [data-pg], #accounts [data-pg]').forEach(el => {
+    const k = el.dataset.pg;
+    if (k === 'size') el.onchange = () => { acPageSize = +el.value; localStorage.setItem('fm-acpagesize', acPageSize); acPage = 0; renderAccounts(); };
+    else el.onclick = e => { e.stopPropagation(); acPage += k === 'next' ? 1 : -1; renderAccounts(); if (el.closest('#accounts')) $('ac-search').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  });
   updateSelBar();
 }
 function updateSelBar() { $('ac-selcount').textContent = acSel.size ? acSel.size + ' selected' : 'none selected, export takes the shown rows'; }
@@ -2122,11 +2149,11 @@ function renderCrm() {
     if (q === 'hot') { acF.heat = on ? 'all' : 'hot'; acF.outreach = on ? 'all' : NONE; }
     if (q === 'todo') acF.content_status = on ? 'all' : 'new content to process';
     if (q === 'asked') acF.response = on ? 'all' : 'asked more info';
-    acShown = 150; acSaveState(); renderAccounts();
+    acPage = 0; acSaveState(); renderAccounts();
   });
 }
 function renderAcFilters() {
-  const setF = (f, v) => { acF[f] = v; acShown = 150; acSaveState(); renderAccounts(); };
+  const setF = (f, v) => { acF[f] = v; acPage = 0; acSaveState(); renderAccounts(); };
   /* category cards: the filter and the "which category needs what" overview in one */
   const base = accounts.filter(a => acMatch(a, 'category'));
   const card = (v, label, col, rows) => {
@@ -2149,9 +2176,9 @@ function renderAcFilters() {
     + sel('content_status', 'Content', Object.keys(AC_OPT.content_status), 'nothing yet') + sel('app_pages', 'App page', Object.keys(AC_OPT.app_pages), 'not in the app') + sel('top_tags', 'Top tag', tags, 'no top tag') + sel('type', 'Type', types);
   $('ac-fsel').querySelectorAll('select').forEach(s => s.onchange = () => setF(s.dataset.f, s.value));
 }
-$('ac-search').oninput = e => { acQuery = e.target.value.trim(); acShown = 150; renderAccounts(); };
+$('ac-search').oninput = e => { acQuery = e.target.value.trim(); acPage = 0; renderAccounts(); };
 $('ac-colreset').onclick = () => { acOrder = []; localStorage.removeItem('fm-accols'); renderAccounts(); };
-$('ac-clear').onclick = () => { acF = Object.assign({}, AC_F0); acQuery = ''; acList = ''; $('ac-search').value = ''; acShown = 150; acSaveState(); renderAccounts(); };
+$('ac-clear').onclick = () => { acF = Object.assign({}, AC_F0); acQuery = ''; acList = ''; $('ac-search').value = ''; acPage = 0; acSaveState(); renderAccounts(); };
 
 /* one field change, with the pipeline following along */
 function acPatchFor(a, f, v) {
